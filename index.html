@@ -2,157 +2,140 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#003781">
-<meta name="color-scheme" content="light">
-<meta name="description" content="AquaRadar 2: suscripción de riesgos de empresa y prospección comercial en una sola herramienta. Demostración con datos de prueba.">
-<meta property="og:title" content="AquaRadar 2 · Suscripción y prospección de seguros de empresa">
-<meta property="og:description" content="La bandeja del suscriptor y el radar del comercial, conectados. Demostración con datos de prueba.">
-<title>AquaRadar 2 · Suscripción y prospección</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23003781'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2396dcfa' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='none' stroke='%23fff' stroke-width='2'/><path d='M16 16 23 9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="AquaRadar: prospección comercial con mapa, oportunidades, noticias de zona y asistente con IA.">
+<meta property="og:title" content="AquaRadar · Prospección comercial">
+<meta property="og:description" content="Los negocios que te interesan a tu alrededor, puntuados y con su ficha.">
+<title>AquaRadar · Prospección comercial</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23070b12'/><path d='M16 6c-.3 0-.6.2-.8.4C13 9.4 10 13.7 10 17.2a6 6 0 0 0 12 0c0-3.5-3-7.8-5.2-10.8-.2-.2-.5-.4-.8-.4z' fill='%2367e8f9'/></svg>">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app.css?v=33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splashCore"><span class="sonar"></span><span class="sonar s2"></span><span class="logo big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-.3 0-.6.2-.8.4C9.4 5.6 5.5 10.6 5.5 14.4a6.5 6.5 0 0 0 13 0c0-3.8-3.9-8.8-5.7-11.2-.2-.2-.5-.4-.8-.4z"/></svg></span>
+  <b>AquaRadar</b><small>Localizando oportunidades a tu alrededor</small></div>
+</div>
 
-<header class="top">
-  <a class="brand" href="#/" aria-label="AquaRadar 2, inicio">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><circle cx="16" cy="16" r="6.5"/><path class="hand" d="M16 16 25 7"/><circle class="dot" cx="16" cy="16" r="2"/></svg>
-    <span class="bname" translate="no">AquaRadar<sup>2</sup></span>
-  </a>
-  <div class="roles" id="roles" role="tablist" aria-label="Perfil"></div>
-  <span class="grow"></span>
-  <span class="demoTag" title="Los datos de suscripción, primas y cartera son de prueba">Demo para Allianz Seguros</span>
-  <button class="who" id="whoBtn" aria-haspopup="dialog" aria-label="Cambiar de perfil o de persona"><span class="av" id="whoAv"></span><span class="whoTxt"><b id="whoNombre"></b><small id="whoRol"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-</header>
-<nav class="sub" id="nav" aria-label="Secciones"></nav>
+<aside class="rail" aria-label="Navegación principal">
+  <div class="brand" title="AquaRadar"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-.3 0-.6.2-.8.4C9.4 5.6 5.5 10.6 5.5 14.4a6.5 6.5 0 0 0 13 0c0-3.8-3.9-8.8-5.7-11.2-.2-.2-.5-.4-.8-.4z"/></svg></span></div>
+  <nav class="tabs" id="tabs">
+    <button data-v="radar" class="on" aria-label="Radar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.5-5.5"/></svg><span>Radar</span></button>
+    <button data-v="noticias" aria-label="Noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9h10M7 12.5h10M7 16h5"/></svg><span>Noticias</span></button>
+    <button data-v="zonas" aria-label="Mis zonas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Zonas</span></button>
+    <button data-v="crm" aria-label="Oportunidades"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.6"/><rect x="10" y="4" width="5" height="10" rx="1.6"/><rect x="17" y="4" width="4" height="13" rx="1.6"/></svg><span>Ventas</span></button>
+    <button data-v="ruta" aria-label="Ruta del día"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg><span>Ruta</span></button>
+    <button data-v="panel" aria-label="Panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M6.5 16.5v-5M11.5 16.5V6M16.5 16.5V9.5"/></svg><span>Panel</span></button>
+  </nav>
+</aside>
+<label class="who" title="Comercial"><span class="av" id="whoAv">·</span><select id="comercial" aria-label="Comercial"></select></label>
 
-<main id="main">
-  <!-- ═════════ SUSCRIPCIÓN ═════════ -->
-  <section id="v-s-inicio" class="view scroll" data-rol="suscripcion"></section>
-  <section id="v-s-propuestas" class="view" data-rol="suscripcion">
-    <div class="split" id="propSplit">
-      <div class="bandeja" id="bandeja"></div>
-      <article class="lectura" id="lectura" tabindex="-1"></article>
-    </div>
-  </section>
-  <section id="v-s-alertas" class="view scroll" data-rol="suscripcion"></section>
-  <section id="v-s-cartera" class="view" data-rol="suscripcion">
-    <div id="mapCartera" class="mapa"></div>
-    <div class="side" id="carteraSide"></div>
-  </section>
-
-  <!-- ═════════ COMERCIAL ═════════ -->
-  <section id="v-c-radar" class="view" data-rol="comercial">
-    <div id="map" class="mapa"></div>
-    <div class="searchbox"><svg class="sIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Dirección, local o zona" autocomplete="off" aria-label="Buscar dirección, local o zona"><div id="sug" class="sug hidden"></div></div>
+<main>
+  <!-- RADAR -->
+  <section id="v-radar" class="view on">
+    <div id="map"></div>
+    <div class="searchbox"><svg class="sIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Dirección, local o zona" autocomplete="off"><kbd>/</kbd><div id="sug" class="sug hidden"></div></div>
     <div class="toolbar">
-      <button class="btn pri" id="btnAqui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Alrededor de mí</span></button>
-      <button class="btn" id="btnCentro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="2.5"/></svg><span class="lg">Buscar en esta vista</span><span class="sh">Aquí</span></button>
-      <select id="radio" aria-label="Radio de búsqueda"><option value="200">200 m</option><option value="300" selected>300 m</option><option value="500">500 m</option><option value="800">800 m</option></select>
-      <select id="zonaSel" aria-label="Buscar en una de mis zonas"><option value="">Mis zonas</option></select>
+      <button class="pri" id="btnAqui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Alrededor de mí</span></button>
+      <button id="btnCentro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="2.5"/></svg><span class="lg">Buscar en esta vista</span><span class="sh">Aquí</span></button>
+      <select id="radio" title="Radio de búsqueda"><option value="200">200 m</option><option value="300" selected>300 m</option><option value="500">500 m</option><option value="800">800 m</option></select>
+      <select id="zonaSel" title="Buscar en una de mis zonas"><option value="">Mis zonas…</option></select>
     </div>
     <div class="filters" id="filters"></div>
-    <button class="stats" id="stats">Pulsa «Alrededor de mí» para empezar</button>
-    <button class="listToggle btn" id="listToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Lista</span></button>
-    <aside class="list" id="list" aria-label="Negocios encontrados"></aside>
-    <aside class="panel" id="ficha" aria-label="Ficha del negocio"></aside>
+    <div class="stats" id="stats">Pulsa «Alrededor de mí» para empezar</div>
+    <button class="listToggle" id="listToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Lista</span></button>
+    <aside class="list" id="list"></aside>
+    <aside class="panel" id="ficha"></aside>
   </section>
 
-  <section id="v-c-noticias" class="view scroll" data-rol="comercial">
+  <!-- NOTICIAS -->
+  <section id="v-noticias" class="view scroll">
     <div class="wrap">
-      <header class="vhead"><h1>Noticias de tu zona</h1><p class="lead-txt">Titulares publicados en medios locales sobre tu barrio y tu ciudad. La IA los ordena según lo que sirven para ofrecer o revisar un seguro de empresa y propone qué hacer con cada uno.</p><p class="muted" id="nzLugar"></p></header>
-      <div class="bar-ctl"><button class="btn pri" id="nzAct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5"/></svg><span>Actualizar con mi ubicación</span></button>
-        <label class="check"><input type="checkbox" id="nzDemo" checked> Incluir ejemplos de prueba</label>
-        <select id="nzTipo" aria-label="Tipo de noticia"><option value="">Todos los tipos</option><option value="apertura">Aperturas</option><option value="ampliacion">Ampliaciones</option><option value="traslado">Traslados</option><option value="empleo">Empleo</option><option value="obras">Obras</option><option value="siniestro">Siniestros</option><option value="empresa">Empresa</option><option value="otro">Otros</option></select></div>
-      <div id="nzList" class="nzlist"></div>
+      <header class="vhead"><span class="eyebrow">Señales de mercado</span><h1>Noticias de tu zona</h1><span class="muted" id="nzLugar"></span>
+        <p class="lead-txt">Noticias reales de medios locales (Google News) sobre tu barrio y tu ciudad. La IA las ordena según lo útiles que son para vender y te dice qué hacer con cada una.</p></header>
+      <div class="row2 bar-ctl"><button class="pri" id="nzAct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5"/></svg><span>Actualizar con mi ubicación</span></button>
+        <label class="chip"><input type="checkbox" id="nzDemo" checked> Mostrar noticias demo</label>
+        <select id="nzTipo" class="chip"><option value="">Todos los tipos</option><option>apertura</option><option>ampliacion</option><option>traslado</option><option>empleo</option><option>obras</option><option>evento</option><option>empresa</option><option>otro</option></select></div>
+      <div id="nzList" class="nzlist"><p class="muted">Pulsa «Actualizar» para buscar.</p></div>
     </div>
   </section>
 
-  <section id="v-c-zonas" class="view" data-rol="comercial">
-    <div id="mapZ" class="mapa"></div>
+  <!-- ZONAS -->
+  <section id="v-zonas" class="view">
+    <div id="mapZ"></div>
     <div class="side">
+      <span class="eyebrow">Territorio</span>
       <h2>Mis zonas</h2>
-      <p class="muted">Marca el territorio que trabajas: dibújalo en el mapa o elige barrios tocándolos.</p>
+      <p class="muted">Marca la zona que trabajas. Puedes <b>dibujarla</b> en el mapa o <b>elegir barrios</b> tocándolos, como en un portal inmobiliario.</p>
       <div class="row2">
-        <button class="btn pri" id="btnDibujar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M14 7.5l2.5 2.5"/></svg><span>Dibujar zona</span></button>
-        <button class="btn" id="btnBarrios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10M14 20v-7h6v7M3 20h18M8 20v-4h2v4"/></svg><span>Elegir barrios</span></button>
+        <button class="pri" id="btnDibujar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M14 7.5l2.5 2.5"/></svg><span>Dibujar zona</span></button>
+        <button id="btnBarrios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10M14 20v-7h6v7M3 20h18M8 20v-4h2v4"/></svg><span>Elegir barrios</span></button>
       </div>
-      <div id="barrioHint" class="hint hidden"><span id="modoTxt"></span><div class="row2"><button class="btn pri sm" id="btnGuardarBarrios">Guardar selección</button><button class="btn sm" id="btnCancelarBarrios">Cancelar</button></div></div>
+      <div id="barrioHint" class="hint hidden"><span id="modoTxt"></span> <button class="pri sm" id="btnGuardarBarrios">Guardar selección</button> <button class="sm" id="btnCancelarBarrios">Cancelar</button></div>
       <ul id="zonasList" class="zl"></ul>
     </div>
   </section>
 
-  <section id="v-c-crm" class="view scroll" data-rol="comercial">
+  <!-- CRM -->
+  <section id="v-crm" class="view scroll">
     <div class="wrap wide">
-      <header class="vhead"><h1>Mis oportunidades</h1><p class="muted" id="crmResumen"></p></header>
+      <header class="vhead crmhead"><span class="eyebrow">Embudo</span><h1>Mis oportunidades</h1><span class="muted" id="crmResumen"></span></header>
       <div class="crmtabs" id="crmTabs"></div>
       <div class="kanban" id="kanban"></div>
-      <p class="muted dragtip">Arrastra las tarjetas entre columnas (en el móvil, mantén pulsada una y suéltala en una pestaña de arriba) o tócalas para ver el detalle.</p>
+      <p class="muted dragtip">Arrastra las tarjetas entre columnas (en el móvil, mantén pulsado y suéltalas en una pestaña de arriba) o tócalas para ver el detalle.</p>
     </div>
   </section>
 
-  <section id="v-c-ruta" class="view" data-rol="comercial">
-    <div id="mapR" class="mapa"></div>
+  <!-- RUTA -->
+  <section id="v-ruta" class="view">
+    <div id="mapR"></div>
     <div class="side">
+      <span class="eyebrow">Hoy</span>
       <h2>Ruta del día</h2>
-      <p class="muted">Las oportunidades «Por visitar» e «Interesado», ordenadas por el camino más corto desde donde estás.</p>
-      <div class="row2"><button class="btn pri" id="btnRuta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Calcular ruta</span></button><a class="btn" id="btnGmaps" target="_blank" rel="noopener" hidden>Abrir en Google Maps</a></div>
+      <p class="muted">Las oportunidades en «Por visitar» e «Interesado», ordenadas por el camino más corto desde donde estás.</p>
+      <div class="row2"><button class="pri" id="btnRuta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Calcular ruta</span></button><a class="btn" id="btnGmaps" target="_blank" rel="noopener"><span>Abrir en Google Maps</span><i class="nub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a></div>
       <ol id="rutaList" class="rl"></ol>
     </div>
   </section>
 
-  <section id="v-c-panel" class="view scroll" data-rol="comercial">
+  <!-- PANEL -->
+  <section id="v-panel" class="view scroll">
     <div class="wrap wide">
-      <header class="vhead"><h1>Mi panel</h1><p class="muted" id="panelSub"></p></header>
+      <header class="vhead"><span class="eyebrow">Rendimiento</span><h1>Panel comercial</h1></header>
       <div class="kpis" id="kpis"></div>
-      <div class="grid2">
-        <div class="card"><h3>Embudo de ventas</h3><div id="embudo"></div></div>
-        <div class="card"><h3>Próximas acciones</h3><ul id="proximas" class="pl"></ul></div>
-        <div class="card"><h3>Lo que hay en tu radar</h3><div id="radarSect"></div></div>
-        <div class="card"><h3>Enviadas a suscripción</h3><div id="enviadas"></div></div>
+      <div class="bento">
+        <div class="card b-embudo"><h3>Embudo de ventas</h3><div id="embudo"></div></div>
+        <div class="card b-prox"><h3>Próximas acciones</h3><ul id="proximas" class="pl"></ul></div>
+        <div class="card b-radar"><h3>Lo que hay en tu radar</h3><div id="radarSect"></div></div>
+        <div class="card b-cartera"><h3>Cartera de clientes por sector <small class="muted">(datos de prueba)</small></h3><div id="cartera"></div></div>
       </div>
     </div>
   </section>
-
-  <!-- ═════════ DIRECCIÓN ═════════ -->
-  <section id="v-d-resumen" class="view scroll" data-rol="direccion"></section>
-  <section id="v-d-cumulos" class="view" data-rol="direccion">
-    <div id="mapCum" class="mapa"></div>
-    <div class="side" id="cumSide"></div>
-  </section>
 </main>
 
-<!-- Entrada: elegir perfil -->
-<div id="portada" class="portada hidden" role="dialog" aria-modal="true" aria-labelledby="portadaT"></div>
-
-<!-- Asistente -->
-<button id="chatBtn" class="chatBtn" aria-label="Abrir el asistente Vigía"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Vigía</span></button>
-<div id="chat" class="chat hidden" role="dialog" aria-label="Asistente Vigía">
-  <div class="chatHead"><div><b>Vigía</b><small id="chatSub">Asistente</small></div><button class="x" id="chatClose" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="chatBody" id="chatBody" aria-live="polite"></div>
+<!-- CHAT -->
+<button id="chatBtn" class="chatBtn" title="Asistente" aria-label="Abrir asistente"><span class="orb"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></button>
+<div id="chat" class="chat hidden">
+  <div class="chatHead"><span class="orb sm"></span><div><b>Aqua</b><small>Asistente · Gemini en Vertex AI</small></div><button id="chatClose" aria-label="Cerrar asistente">✕</button></div>
+  <div class="chatBody" id="chatBody"></div>
   <div class="chips" id="chatChips"></div>
-  <form id="chatForm"><input id="chatIn" placeholder="Escribe tu pregunta" autocomplete="off" aria-label="Pregunta para Vigía"><button class="btn pri" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <form id="chatForm"><input id="chatIn" placeholder="Pregunta sobre tu zona, clientes, precios…" autocomplete="off"><button class="pri" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
 <div id="sheetBg" class="sheetBg"></div>
-<div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="loading" class="loading hidden" role="status" aria-live="polite"><div class="spin"></div><div id="loadingTxt">Cargando</div></div>
+<div id="leadSheet" class="sheet"></div>
+<div id="toast" class="toast"></div>
+<div id="loading" class="loading hidden"><div class="spin"></div><div id="loadingTxt">Cargando…</div></div>
+<div class="grain" aria-hidden="true"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<script src="js/core.js?v=33"></script>
-<script src="js/datos.js?v=33"></script>
-<script src="js/suscripcion.js?v=33"></script>
-<script src="js/comercial.js?v=33"></script>
-<script src="js/direccion.js?v=33"></script>
-<script src="js/vigia.js?v=33"></script>
-<script src="js/arranque.js?v=33"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
